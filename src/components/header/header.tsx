@@ -74,14 +74,13 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-8">
           {/* Left: Monospace brand logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             <Link
               href="/"
               className="font-mono text-sm font-bold tracking-tight text-foreground transition-opacity hover:opacity-80"
             >
               [abhishek.dev]
             </Link>
-            <div className="hidden lg:flex items-center">{githubStars}</div>
           </div>
 
           {/* Center: Pill nav */}
