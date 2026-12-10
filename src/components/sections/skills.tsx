@@ -1,81 +1,285 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionWrapper from "../ui/section-wrapper";
-import { SectionHeader } from "./section-header";
-import { SKILLS } from "@/data/constants";
-import { usePerfProfile } from "@/hooks/use-perf-profile";
-import { cn } from "@/lib/utils";
-import { useSceneStatus } from "@/lib/scene-health";
+import React from "react";
+import {
+  BarChart3,
+  Bot,
+  Code2,
+  Cpu,
+  Database,
+  FileCheck2,
+  Gauge,
+  Globe,
+  Inbox,
+  Layout,
+  Link2,
+  Mail,
+  MailCheck,
+  Plug,
+  Rocket,
+  Search,
+  Send,
+  Server,
+  Sparkles,
+  Target,
+  Terminal,
+  Workflow,
+  Wrench,
+} from "lucide-react";
+import {
+  SiBrevo,
+  SiCplusplus,
+  SiDocker,
+  SiExpress,
+  SiFacebook,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiGo,
+  SiGoogleanalytics,
+  SiGooglesearchconsole,
+  SiGraphql,
+  SiJavascript,
+  SiLangchain,
+  SiMailgun,
+  SiMailtrap,
+  SiMake,
+  SiMeta,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiRedis,
+  SiRedux,
+  SiResend,
+  SiSocketdotio,
+  SiTailwindcss,
+  SiTelegram,
+  SiTensorflow,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
+import { FaAws, FaJava } from "react-icons/fa6";
 
-/**
- * Skills are visible HTML until the keyboard scene is ready, and remain
- * available to assistive technology while the 3D keyboard is displayed.
- * Reduced motion, unavailable WebGL and scene failures keep the grid visible.
- */
+const WORKFLOW_STEPS = [
+  { step: "ARCHITECT", icon: <Terminal className="h-4 w-4" /> },
+  { step: "EMBED", icon: <Bot className="h-4 w-4" /> },
+  { step: "OPTIMIZE", icon: <Cpu className="h-4 w-4" /> },
+  { step: "DEPLOY", icon: <Rocket className="h-4 w-4" /> },
+];
+
+type SkillItem = {
+  label: string;
+  icon: React.ReactNode;
+};
+
+type SkillCategory = {
+  title: string;
+  icon: React.ReactNode;
+  items: SkillItem[];
+};
+
+const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: "PROGRAMMING LANGUAGES",
+    icon: <Code2 className="h-4 w-4" />,
+    items: [
+      { label: "Python", icon: <SiPython className="h-3.5 w-3.5" /> },
+      { label: "JavaScript", icon: <SiJavascript className="h-3.5 w-3.5" /> },
+      { label: "TypeScript", icon: <SiTypescript className="h-3.5 w-3.5" /> },
+      { label: "Java", icon: <FaJava className="h-3.5 w-3.5" /> },
+      { label: "C++", icon: <SiCplusplus className="h-3.5 w-3.5" /> },
+      { label: "Go", icon: <SiGo className="h-3.5 w-3.5" /> },
+      { label: "SQL", icon: <Database className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "GENERATIVE AI & RAG",
+    icon: <Bot className="h-4 w-4" />,
+    items: [
+      { label: "LLMs & AI Agents", icon: <Bot className="h-3.5 w-3.5" /> },
+      { label: "LangChain", icon: <SiLangchain className="h-3.5 w-3.5" /> },
+      { label: "LangGraph", icon: <Sparkles className="h-3.5 w-3.5" /> },
+      { label: "RAG Pipelines", icon: <Database className="h-3.5 w-3.5" /> },
+      { label: "Embeddings", icon: <Cpu className="h-3.5 w-3.5" /> },
+      { label: "Vector Search", icon: <Sparkles className="h-3.5 w-3.5" /> },
+      { label: "Prompt Engineering", icon: <Terminal className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "BACKEND & FRAMEWORKS",
+    icon: <Server className="h-4 w-4" />,
+    items: [
+      { label: "Node.js", icon: <SiNodedotjs className="h-3.5 w-3.5" /> },
+      { label: "Express.js", icon: <SiExpress className="h-3.5 w-3.5" /> },
+      { label: "REST APIs", icon: <Server className="h-3.5 w-3.5" /> },
+      { label: "GraphQL", icon: <SiGraphql className="h-3.5 w-3.5" /> },
+      { label: "Socket.IO", icon: <SiSocketdotio className="h-3.5 w-3.5" /> },
+      { label: "JWT & RBAC", icon: <Code2 className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "DATABASES & CACHING",
+    icon: <Database className="h-4 w-4" />,
+    items: [
+      { label: "MongoDB", icon: <SiMongodb className="h-3.5 w-3.5" /> },
+      { label: "PostgreSQL", icon: <SiPostgresql className="h-3.5 w-3.5" /> },
+      { label: "MySQL", icon: <SiMysql className="h-3.5 w-3.5" /> },
+      { label: "Redis", icon: <SiRedis className="h-3.5 w-3.5" /> },
+      { label: "Firebase", icon: <SiFirebase className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "FRONTEND",
+    icon: <Layout className="h-4 w-4" />,
+    items: [
+      { label: "React.js", icon: <SiReact className="h-3.5 w-3.5" /> },
+      { label: "Next.js", icon: <SiNextdotjs className="h-3.5 w-3.5" /> },
+      { label: "Redux Toolkit", icon: <SiRedux className="h-3.5 w-3.5" /> },
+      { label: "Tailwind CSS", icon: <SiTailwindcss className="h-3.5 w-3.5" /> },
+      { label: "React Native", icon: <SiReact className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "ML & DATA SCIENCE",
+    icon: <Cpu className="h-4 w-4" />,
+    items: [
+      { label: "PyTorch", icon: <SiPytorch className="h-3.5 w-3.5" /> },
+      { label: "TensorFlow", icon: <SiTensorflow className="h-3.5 w-3.5" /> },
+      { label: "Scikit-learn", icon: <Cpu className="h-3.5 w-3.5" /> },
+      { label: "NLP", icon: <Sparkles className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "DEVOPS, CLOUD & TOOLS",
+    icon: <Wrench className="h-4 w-4" />,
+    items: [
+      { label: "Docker", icon: <SiDocker className="h-3.5 w-3.5" /> },
+      { label: "Git", icon: <SiGit className="h-3.5 w-3.5" /> },
+      { label: "GitHub", icon: <SiGithub className="h-3.5 w-3.5" /> },
+      { label: "Postman", icon: <SiPostman className="h-3.5 w-3.5" /> },
+      { label: "Vercel", icon: <SiVercel className="h-3.5 w-3.5" /> },
+      { label: "AWS S3 & Lambda", icon: <Wrench className="h-3.5 w-3.5" /> },
+      { label: "Razorpay & BullMQ", icon: <Rocket className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "COMMUNICATION & EMAIL SERVICES",
+    icon: <Mail className="h-4 w-4" />,
+    items: [
+      { label: "Resend", icon: <SiResend className="h-3.5 w-3.5" /> },
+      { label: "SendGrid", icon: <Send className="h-3.5 w-3.5" /> },
+      { label: "Postmark", icon: <MailCheck className="h-3.5 w-3.5" /> },
+      { label: "Mailgun", icon: <SiMailgun className="h-3.5 w-3.5" /> },
+      { label: "Amazon SES", icon: <FaAws className="h-3.5 w-3.5" /> },
+      { label: "Mailtrap", icon: <SiMailtrap className="h-3.5 w-3.5" /> },
+      { label: "MailerSend", icon: <Inbox className="h-3.5 w-3.5" /> },
+      { label: "Brevo", icon: <SiBrevo className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "AUTOMATION & WORKFLOW INTEGRATIONS",
+    icon: <Workflow className="h-4 w-4" />,
+    items: [
+      { label: "Make.com", icon: <SiMake className="h-3.5 w-3.5" /> },
+      { label: "Pabbly Connect", icon: <Plug className="h-3.5 w-3.5" /> },
+      { label: "Workflow Automation", icon: <Workflow className="h-3.5 w-3.5" /> },
+      { label: "Telegram Bot API", icon: <SiTelegram className="h-3.5 w-3.5" /> },
+      { label: "Facebook Graph API", icon: <SiFacebook className="h-3.5 w-3.5" /> },
+      { label: "Meta Lead Ads", icon: <SiMeta className="h-3.5 w-3.5" /> },
+      { label: "Meta Pixel", icon: <Target className="h-3.5 w-3.5" /> },
+    ],
+  },
+  {
+    title: "SEO & DIGITAL OPTIMIZATION",
+    icon: <Search className="h-4 w-4" />,
+    items: [
+      { label: "Technical SEO", icon: <Wrench className="h-3.5 w-3.5" /> },
+      { label: "On-Page SEO", icon: <FileCheck2 className="h-3.5 w-3.5" /> },
+      { label: "Off-Page SEO", icon: <Link2 className="h-3.5 w-3.5" /> },
+      { label: "Keyword Research", icon: <Search className="h-3.5 w-3.5" /> },
+      { label: "SEO Auditing", icon: <BarChart3 className="h-3.5 w-3.5" /> },
+      { label: "Google Search Console", icon: <SiGooglesearchconsole className="h-3.5 w-3.5" /> },
+      { label: "Google Analytics 4", icon: <SiGoogleanalytics className="h-3.5 w-3.5" /> },
+      { label: "Performance Optimization", icon: <Gauge className="h-3.5 w-3.5" /> },
+    ],
+  },
+];
+
 const SkillsSection = () => {
-  const { disable3D, ready } = usePerfProfile();
-  const sceneStatus = useSceneStatus();
-  const showGrid = !ready || disable3D || sceneStatus !== "ready";
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(frame);
-  }, [showGrid]);
-
   return (
-    <SectionWrapper
+    <section
       id="skills"
-      className={showGrid
-        ? "flex w-full min-h-screen flex-col justify-center py-24"
-        : "w-full h-screen md:h-[150dvh] pointer-events-none"}
+      className="relative z-10 mx-auto max-w-7xl px-4 py-24 md:px-8"
     >
-      <SectionHeader
-        id="skills"
-        title="Tech Stack"
-        desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
-        className={showGrid ? "static mb-14" : undefined}
-      />
-      <ul className={showGrid ? "mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5" : "sr-only"}>
-        {Object.values(SKILLS).map((skill) => (
-          <li
-            key={skill.name}
-            style={{ "--skill": skill.color } as CSSProperties}
-            className={cn(
-              // the section sits inside `.canvas-overlay-mode` (pointer-events
-              // disabled so the 3D canvas can be clicked through); re-enable on
-              // the whole card so hover isn't limited to the icon/label.
-              "pointer-events-auto",
-              "group relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl p-5",
-              "border border-border/60 bg-secondary/20 backdrop-blur-sm",
-              "transition-[transform,border-color,background-color,box-shadow] duration-300",
-              "hover:-translate-y-1 hover:border-[var(--skill)] hover:bg-secondary/40",
-              "hover:shadow-[0_10px_40px_-12px_var(--skill)]"
-            )}
+      <div>
+        <p className="font-mono text-xs uppercase tracking-[0.26em] text-muted-foreground">
+          // TECH_STACK
+        </p>
+        <h2
+          style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.6rem)", lineHeight: 1.04 }}
+          className="mt-3 font-sans font-extrabold tracking-tight text-foreground"
+        >
+          My Tech Stack
+        </h2>
+      </div>
+
+      {/* 4-Step Workflow Bar */}
+      <div className="mt-10 grid w-full grid-cols-2 gap-4 md:flex md:flex-row">
+        {WORKFLOW_STEPS.map((item) => (
+          <div
+            key={item.step}
+            style={{ flex: "1 1 0%" }}
+            className="flex items-center gap-4 rounded-xl border border-border bg-surface px-5 py-4"
           >
-            {/* per-skill colored glow */}
-            <span
-              aria-hidden
-              style={{ background: "var(--skill)" }}
-              className="pointer-events-none absolute -top-6 h-16 w-16 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={skill.icon}
-              alt={skill.label}
-              width={44}
-              height={44}
-              loading="lazy"
-              className="relative size-9 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-110 md:size-11"
-            />
-            <span className="relative text-center text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground md:text-sm">
-              {skill.label}
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
+              {item.icon}
             </span>
-          </li>
+            <span
+              style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' }}
+              className="text-xs font-bold tracking-[0.18em] text-foreground"
+            >
+              {item.step}
+            </span>
+          </div>
         ))}
-      </ul>
-    </SectionWrapper>
+      </div>
+
+      {/* 3-Column Category Grid */}
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {SKILL_CATEGORIES.map((cat) => (
+          <div
+            key={cat.title}
+            className="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-foreground/30"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background/80 text-foreground">
+                {cat.icon}
+              </span>
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-foreground/90">
+                {cat.title}
+              </h3>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {cat.items.map((skill) => (
+                <span
+                  key={skill.label}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-white/30 hover:bg-white/[0.1]"
+                >
+                  <span className="text-foreground/85">{skill.icon}</span>
+                  <span>{skill.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

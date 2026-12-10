@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -9,31 +10,53 @@ import {
 } from "@/components/ui/card";
 import ContactForm from "../ContactForm";
 import { config } from "@/data/config";
-import { SectionHeader } from "./section-header";
 import SectionWrapper from "../ui/section-wrapper";
 
 const ContactSection = () => {
   return (
-    <SectionWrapper id="contact" className="min-h-screen max-w-7xl mx-auto ">
-      <SectionHeader id='contact' className="relative mb-14" title={
-        <>
-          LET&apos;S WORK <br />
-          TOGETHER
-        </>} />
-      <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
-        <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
+    <SectionWrapper id="contact" className="relative z-10 mx-auto max-w-7xl px-4 py-24 md:px-8">
+      {/* Work Together CTA Header */}
+      <div className="mb-16 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.28em] text-muted-foreground">
+          AVAILABLE FOR PROJECTS
+        </p>
+        <h2 className="mt-4 font-display text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl">
+          Let&apos;s work
+        </h2>
+        <div className="mt-2 flex items-center justify-center gap-6">
+          <span className="hidden h-px flex-1 max-w-[140px] bg-border sm:block" />
+          <span className="font-display text-5xl font-extrabold tracking-tight text-muted-foreground sm:text-6xl md:text-7xl">
+            together
+          </span>
+          <span className="hidden h-px flex-1 max-w-[140px] bg-border sm:block" />
+        </div>
+        <div className="mt-8 flex justify-center">
+          <a
+            href={`mailto:${config.email}`}
+            aria-label="Send email"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+          >
+            <ArrowUpRight className="h-6 w-6" />
+          </a>
+        </div>
+      </div>
+
+      {/* Contact Form */}
+      <div className="mx-auto max-w-2xl">
+        <Card className="border-border bg-surface/90 backdrop-blur-sm rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-4xl">Contact Form</CardTitle>
+            <CardTitle className="text-2xl font-bold">Send a Message</CardTitle>
             <CardDescription>
-              Please contact me directly at{" "}
+              Email me directly at{" "}
               <a
                 target="_blank"
+                rel="noreferrer"
                 href={`mailto:${config.email}`}
-                className="text-gray-200 cursor-can-hover rounded-lg"
+                className="font-mono text-foreground underline underline-offset-4"
               >
-                {config.email.replace(/@/g, "(at)")}
+                {config.email}
               </a>{" "}
-              or drop your info here.
+              or drop your message below.
             </CardDescription>
           </CardHeader>
           <CardContent>

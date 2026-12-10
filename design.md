@@ -1,82 +1,93 @@
-# Design Document — 3D Portfolio
+# Design System & Architecture — Reference (`https://prshnt.com/`)
 
-## 1. Overview
-
-This project is an interactive 3D developer portfolio built with **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript**, **Tailwind CSS**, and **Three.js / React Three Fiber**. It combines a scroll-driven 3D keyboard centerpiece with a full-stack portfolio site featuring an MDX blog, an interactive résumé viewer, real-time multiplayer presence/chat via Socket.IO, a built-in 2D/canvas mini-game, and a contact form backed by Resend.
+> Visual design specification observed from `https://prshnt.com/` (`Prashant Yadav | AI Engineer & LLM Developer`).
 
 ---
 
-## 2. Tech Stack
+## 1. Visual Identity & Color Tokens
 
-| Layer | Technologies |
-| --- | --- |
-| Framework & Routing | Next.js `16.2.2` (App Router, `cacheComponents: true`), React `19.2.4`, TypeScript `5` |
-| 3D & Motion | `three`, `@react-three/fiber`, `@chibi3d/runtime`, `gsap`, `@gsap/react`, `motion`, `lenis` |
-| UI & Styling | Tailwind CSS `3.4`, `tailwindcss-animate`, Radix UI primitives, `vaul`, `lucide-react`, `react-icons` |
-| Content & Forms | `next-mdx-remote`, `gray-matter`, `zod`, `resend` |
-| Realtime & Multiplayer | `socket.io-client` |
-| Analytics & Tooling | `@next/third-parties` (Google Analytics), Umami (`src/lib/umami.ts`), ESLint `9`, pnpm |
+The site uses a **high-contrast monochrome dark theme** by default (`html.dark`, `color-scheme: dark`), paired with a Light/Dark theme switcher in the navbar and subtle emerald status indicators.
 
----
-
-## 3. Application Architecture
-
-### 3.1 Root Shell & Providers
-- **Root Layout** (`src/app/layout.tsx`):
-  - Loads Google Fonts `Space_Grotesk` (`--font-sans`) and `Unbounded` (`--font-display`).
-  - Configures SEO metadata, OpenGraph/Twitter cards, and `Person` JSON-LD schema from `src/data/config.ts`.
-  - Wraps the app in `<Providers>` and `<SiteFrame>`.
-- **Providers** (`src/components/providers.tsx`):
-  - `ThemeProvider` (`next-themes`, default `dark`)
-  - `MotionPreferences`
-  - `Preloader` (initial loading overlay; bypassed automatically if WebGL fails)
-  - `SocketContextProvider` (realtime presence, cursors, chat)
-  - `GameContextProvider` (mini-game overlay & multiplayer state)
-  - `TooltipProvider` & `Toaster`
-- **Site Frame** (`src/components/site-frame.tsx`):
-  - Renders `Header` (with `GitHubStars`), page `children`, `Footer`, and `AppOverlays`.
-  - Renders routes under `/components*` bare (without header, footer, or overlays) for isolated component previews.
-
-### 3.2 Routes
-| Route | Purpose |
-| --- | --- |
-| `/` (`src/app/page.tsx`) | Main portfolio: `HeroSection`, `SkillsSection`, `ExperienceSection`, `ProjectsSection`, `ContactSection` wrapped in `SmoothScroll` (Lenis) and `AnimatedBackground` |
-| `/blogs` (`src/app/blogs/page.tsx`) | MDX blog index (`src/content/blogs/*.mdx`) |
-| `/blogs/[slug]` (`src/app/blogs/[slug]/page.tsx`) | Individual MDX blog post renderer |
-| `/resume` (`src/app/resume/page.tsx`) | Embedded résumé viewer (`resume-view.tsx`) and doodle (`resume-doodle.tsx`) |
-| `/api/send` (`src/app/api/send/route.ts`) | Contact form submission endpoint (Zod validation + Resend email) |
-| `/api/collect` (`src/app/api/collect/route.ts`) | Analytics/event collection endpoint |
-| `/llms.txt` (`src/app/llms.txt/route.ts`) | Machine-readable site summary for LLMs |
-| `/robots.ts`, `/sitemap.ts` | SEO crawl and sitemap generation |
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--bg` | `#0b0b0b` (`rgb(11, 11, 11)`) | Page background; subtle dark noise/grain texture in Hero |
+| `--color-surface` | `#151515` (`rgb(21, 21, 21)`) | Elevated cards, sticky navbar (`bg-surface/80` + `backdrop-blur-md`) |
+| `--color-foreground` | `#f7f7f7` (`rgb(247, 247, 247)`) | Primary text and headings |
+| `--color-accent` | `#f7f7f7` | High-contrast solid white CTA pills, icon badges, active highlights |
+| Status Accent | Emerald / Green | Availability dot, "Currently Building" indicator, active timeline nodes |
+| `--color-border` | `rgba(255, 255, 255, 0.12)` | Crisp `1px` hairline borders on cards, pills, and dividers |
+| Navbar Shadow | `0 18px 60px rgba(0, 0, 0, 0.16)` | Sticky header elevation |
 
 ---
 
-## 4. Core Subsystems
+## 2. Typography
 
-### 4.1 3D Keyboard & Performance Guard (`src/components/animated-background.tsx`, `src/components/keyboard/`)
-- Dynamically imports `KeyboardScene` with `{ ssr: false }`.
-- Probes WebGL/WebGL2 availability on mount and enforces a 20-second loading timeout via `src/lib/scene-health.ts`.
-- Wraps the 3D canvas in `SceneErrorBoundary`; on failure or missing WebGL, sets scene status to `"failed"` and calls `bypassLoading()` so the portfolio remains usable.
-- Uses `usePerfProfile` (`src/hooks/use-perf-profile.tsx`) to scale `maxDpr`, `particleCount`, and decorative effects (`ElasticCursor`, `EasterEggs`) based on device capability.
-
-### 4.2 Overlays & Micro-Interactions (`src/components/app-overlays.tsx`)
-- **Particles** (`src/components/Particles.tsx`): Fixed background particle field scaled by `usePerfProfile`.
-- **ElasticCursor** (`src/components/ui/ElasticCursor.tsx`): Custom cursor disabled on `/resume` and low-perf profiles.
-- **RadialMenu** (`src/components/radial-menu/`): Right-click radial navigation/action menu on `/`.
-- **EasterEggs** (`src/components/easter-eggs.tsx`): DevTools detection (`use-devtools-open.tsx`) and hidden interactions.
-- **MotionNudge** & **DomainNotice**: Contextual UI prompts.
-
-### 4.3 Realtime Presence & Chat (`src/components/realtime/`, `src/contexts/socketio.tsx`)
-- Connects via `socket.io-client` to broadcast live cursor positions (`RemoteCursors`), online user list (`online-users.tsx`), typing indicators (`use-typing.ts`), message reactions, replies, slash commands, and admin moderation controls.
-
-### 4.4 Built-in Mini-Game (`src/components/game/`, `src/contexts/game-context.tsx`)
-- Self-contained game engine under `src/components/game/engine/` (`arena.ts`, `backdrop.ts`, `characters.ts`, `fx.ts`, `game.ts`, `input.ts`, `movement.ts`, `ping.ts`, `progress-ring.ts`, `sfx.ts`, `world.ts`).
-- Includes room URL sharing (`room-url.ts`), navigation guard (`navigation-guard.ts`), player profiles/avatars, ping indicator, and leaderboard.
+| Role | Font Stack | Scale & Styling |
+| --- | --- | --- |
+| Display & Headings (`--font-display`) | `Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | Hero H1: `font-extrabold` (800), uppercase, `leading-[0.92]`<br>Section H2: `3.75rem` (`60px` on `sm+`), `font-extrabold` (800), `line-height: 1.02` |
+| Body (`--font-body`) | `Inter, ui-sans-serif, system-ui, sans-serif` | `16px`, `line-height: 24px`, antialiased (`-webkit-font-smoothing: antialiased`) |
+| Monospace Eyebrows (`--font-mono`) | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | Section labels (`// ABOUT_ME`, `// TECH_STACK`, `// SELECTED_WORK`, `// JOURNEY`, `// CAPABILITIES`), `14px`, uppercase, `tracking-[0.24em]` |
 
 ---
 
-## 5. Configuration & Customization
+## 3. Navigation Shell
 
-- **Portfolio Metadata & Links**: Centralized in `src/data/config.ts` (`author`, `tagline`, `email`, `site`, `social`, `githubUsername`, `githubRepo`).
-- **Projects & Constants**: Defined in `src/data/projects.tsx` and `src/data/constants.ts`.
-- **Security & Caching Headers**: Configured in `next.config.mjs` (`X-Frame-Options: SAMEORIGIN` to allow same-origin PDF embedding on `/resume`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Cache-Control` rules for `/assets/*` and `/_next/static/*`).
+### Sticky Top Navbar (`position: fixed`, `height: 81px`, `z-50`)
+- Translucent dark surface (`bg-surface/80`, `backdrop-filter: blur(12px)`) with a `1px` bottom border (`rgba(255, 255, 255, 0.12)`).
+- **3-Column Flex Layout:**
+  1. **Left:** Monospace/bold brand mark (`[prshnt.com]`) linking to `/`.
+  2. **Center:** Rounded bordered pill containing 5 links (`Home`, `About`, `Projects`, `Contact`, `Resume`) with scroll-linked active pill highlighting.
+  3. **Right:** Circular search button (`Cmd+K` / `Ctrl+K`), circular theme toggle button, and solid white pill CTA (`HIRE ME ↗` -> `/contact`).
+
+---
+
+## 4. Page Sections (Top to Bottom)
+
+### 4.1 Hero (`#home`) & Marquee Banner
+- **2-Column Split:** Text & CTAs on the left, grayscale/B&W rounded-rectangle portrait (`photo.webp`) on the right, over a subtle noise/grain canvas.
+- **Left Stack:**
+  - Availability pill with glowing green dot (`OPEN TO AI INTERNSHIPS & FULL-TIME ROLES`).
+  - Oversized uppercase H1 with a hand-drawn SVG wavy underline beneath the first name.
+  - Subtitle paragraph.
+  - Action row: solid white pill (`VIEW PROJECTS ↗`), outlined pill (`VIEW RESUME ↓`), and square rounded white icon buttons (GitHub, LinkedIn).
+- **Bottom Marquee:** Full-width inverted **white banner** with black uppercase scrolling text (`LLM ENGINEERING ✦ RAG SYSTEMS ✦ AI AGENTS ✦ ...`).
+
+### 4.2 About (`#about` — `// ABOUT_ME`)
+- **2-Column Asymmetric Layout:**
+  - **Left:** 3 bio paragraphs + rounded pill card with green dot (`Currently Building: ...`).
+  - **Right:**
+    - **2×2 Stat Cards Grid** (`250+`, `15+`, `3+`, `20+` with uppercase mono captions).
+    - **`What I Do` List:** 3 stacked horizontal cards with left square white icon badges.
+
+### 4.3 Tech Stack (`#skills` — `// TECH_STACK`)
+- **Workflow Bar:** 4 horizontal steps (`ARCHITECT`, `EMBED`, `OPTIMIZE`, `DEPLOY`) with white square icons.
+- **Category Grid:** 3-column responsive grid of bordered cards (7 categories: Programming Languages, Generative AI & RAG, Backend & Frameworks, Databases & Vector Storage, Frontend, Machine Learning & CV, DevOps & Tools), each containing an icon, uppercase mono title, and rounded tech pill badges.
+
+### 4.4 Selected Work (`#projects` — `// SELECTED_WORK`)
+- **3-Column Project Card Grid:** Each card includes a screenshot preview with `VIEW LIVE` hover overlay, project title + GitHub/Live icon links, concise description, and tech stack pills.
+- **Bottom CTA:** `VIEW ALL PROJECTS` link (`/projects`).
+
+### 4.5 Experience Timeline (`#experience` — `// JOURNEY`)
+- **Interactive Filter Tabs:** 3 pill buttons with item counts (`ALL MILESTONES`, `WORK & PROJECTS`, `HONORS & EDUCATION`).
+- **Alternating 2-Column Vertical Timeline:** Central vertical line with glowing green/white circular milestone nodes. Each card features a white pill date badge, top-right icon box, title, description, optional `Verified Certificate ↗` link, and tag pills.
+
+### 4.6 Capabilities (`// CAPABILITIES`)
+- **4 Stacked macOS-Window Cards (`01 // CAPABILITY` – `04 // CAPABILITY`):**
+  - Top bar with capability index on the left and 3 macOS traffic-light dots (red, yellow, green) on the right.
+  - 2-column interior: title, description, and pre-filled `/contact` CTA link on the left; rounded preview image on the right.
+
+### 4.7 Work Together CTA & Footer (`contentinfo`)
+- **CTA Region:** Centered eyebrow (`AVAILABLE FOR PROJECTS`), oversized `Let's work` (white) + `together` (muted gray flanked by hairline dividers), and centered circular `↗` button linking to `/contact`.
+- **Footer:**
+  - Giant ultra-low-opacity background watermark text (`AI ENGINEER`).
+  - Top row: brand mark on left, uppercase nav links in center, GitHub & LinkedIn square icon buttons on right.
+  - Bottom row (below hairline divider): designer credit & location on left; copyright & `BACK TO START ↗` pill button on right.
+
+---
+
+## 5. Interactive Behaviors & Routing
+
+- **Lenis Smooth Scrolling:** Physics-based smooth scroll across anchor links (`html.lenis.lenis-smooth`).
+- **Motion / GPU Transitions:** `transform-gpu` page transitions and scroll-triggered reveals.
+- **Command Palette (`Cmd+K` / `Ctrl+K`):** Quick portfolio search modal from the header.
+- **Multi-Page Routes:** `/`, `/projects`, `/contact` (accepts pre-filled query parameters from Capabilities), and `/resume` (embedded PDF viewer with zoom/page controls, Download, and Open PDF actions).

@@ -36,38 +36,40 @@ body {
     --chart-5: 27 87% 67%;
     /* accent helpers — monochrome ink */
     --brand: #171717;
+    --surface: #f5f5f5;
     --accent-solid: #171717;
     --accent-glow: transparent;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --background: 0 0% 4.3%;
+    --foreground: 0 0% 96.9%;
+    --card: 0 0% 8.2%;
+    --card-foreground: 0 0% 96.9%;
+    --popover: 0 0% 8.2%;
+    --popover-foreground: 0 0% 96.9%;
+    --primary: 0 0% 96.9%;
+    --primary-foreground: 0 0% 4.3%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96.9%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 96.9%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212 27% 84%;
+    --destructive-foreground: 0 0% 96.9%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 84%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
     /* accent helpers — monochrome ink */
-    --brand: #f5f5f5;
-    --accent-solid: #f5f5f5;
+    --brand: #f7f7f7;
+    --surface: #151515;
+    --accent-solid: #f7f7f7;
     --accent-glow: transparent;
   }
 }
@@ -88,6 +90,12 @@ body {
     @apply bg-background text-foreground;
   }
 
+  .dark body {
+    background-color: #141414;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
   /* Headings use the display font (--font-display, Unbounded). Body and
      everything else inherits Space Grotesk via `font-sans` on <html>. Elements
      can still opt in explicitly with the `font-display` Tailwind class. */
@@ -97,7 +105,7 @@ body {
   h4,
   h5,
   h6 {
-    font-family: var(--font-display), sans-serif;
+    font-family: var(--font-sans), sans-serif;
   }
 }
 
@@ -137,6 +145,29 @@ body > canvas {
   .canvas-overlay-mode span,
   .canvas-overlay-mode svg {
     pointer-events: auto;
+  }
+}
+
+/* Radix ScrollArea wraps its children in a `display: table; min-width: 100%` */
+@keyframes portfolio-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-portfolio-marquee {
+  display: flex;
+  width: max-content;
+  animation: portfolio-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-portfolio-marquee {
+    animation: none;
   }
 }
 

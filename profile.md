@@ -39,6 +39,9 @@ Full-Stack Developer and Computer Science undergraduate with hands-on experience
 - **AI & Generative AI:** RAG, AI Agents, Prompt Engineering, LLM APIs (OpenAI, Gemini, DeepSeek), Embeddings, Vector Search, LangChain, LangGraph, NLP, TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy
 - **Cloud & Developer Tools:** Git, GitHub, Docker, AWS Lambda, AWS S3, Cloudflare R2, Vercel, Postman, Cloudinary, Figma, Linux, VS Code
 - **Integrations:** Razorpay, Leaflet Maps, WebRTC
+- **Communication & Email Services:** Resend, SendGrid, Postmark, Mailgun, Amazon SES, Mailtrap, MailerSend, Brevo
+- **Automation & Workflow Integrations:** Make.com, Pabbly Connect, Workflow Automation, Telegram Bot API, Facebook Graph API, Meta Lead Ads, Meta Pixel
+- **SEO & Digital Optimization:** Technical SEO, On-Page SEO, Off-Page SEO, Keyword Research, SEO Auditing, Google Search Console, Google Analytics 4, Performance Optimization
 - **Competitive Programming:** Data Structures, Algorithms, LeetCode, GeeksforGeeks, CodeForces
 
 ---

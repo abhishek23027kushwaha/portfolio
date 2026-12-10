@@ -19,9 +19,16 @@ import ScrollingPreview from "../scrolling-preview";
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <SectionWrapper id="projects" className="relative z-10 max-w-7xl mx-auto px-4 py-24 md:px-8">
+      <div className="mb-12">
+        <p className="font-mono text-sm uppercase tracking-[0.24em] text-muted-foreground">
+          // SELECTED_WORK
+        </p>
+        <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-[3.5rem] md:leading-[1.04]">
+          Projects Built To Ship.
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -51,7 +58,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
               src={project.src}
               images={project.cardImages}
               alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
               isHovered={isHovered}
             />
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
