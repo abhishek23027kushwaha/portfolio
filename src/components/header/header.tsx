@@ -21,7 +21,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "/#hero", id: "hero" },
   { label: "About", href: "/#about", id: "about" },
   { label: "Projects", href: "/#projects", id: "projects" },
-  { label: "Contact", href: "/#contact", id: "contact" },
+  { label: "Contact", href: "/contact", id: "contact" },
   { label: "Resume", href: "/resume", id: "resume" },
 ];
 
@@ -35,6 +35,10 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
   useEffect(() => {
     if (pathname?.startsWith("/resume")) {
       setActiveSection("resume");
+      return;
+    }
+    if (pathname?.startsWith("/contact")) {
+      setActiveSection("contact");
       return;
     }
     if (!isHome) return;
@@ -121,7 +125,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
             </div>
 
             <Link
-              href="/#contact"
+              href="/contact"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-background transition-transform hover:scale-[1.02]"
             >
               HIRE ME

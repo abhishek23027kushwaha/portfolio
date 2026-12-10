@@ -116,7 +116,7 @@ const CapabilitiesSection = () => {
 
                 <div>
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-white/40 hover:bg-white hover:text-black"
                   >
                     <span>{cap.cta}</span>

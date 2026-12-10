@@ -50,18 +50,17 @@ const HeroSection = () => {
 
           {/* Oversized 3-line Uppercase H1 */}
           <h1
-            style={{ fontSize: "clamp(3rem, 6.2vw, 5.75rem)", lineHeight: 0.92 }}
-            className="font-sans font-extrabold uppercase tracking-[-0.03em] text-foreground"
+            style={{ fontSize: "clamp(3rem, 6.2vw, 5.75rem)", lineHeight: 1.04 }}
+            className="font-sans font-extrabold uppercase tracking-[-0.02em] text-foreground"
           >
-            HEY, I&apos;M
-            <br />
-            <span className="relative inline-block mb-1">
+            <span className="block">HEY, I&apos;M</span>
+            <span className="relative mb-2 inline-block">
               {firstName}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 280 18"
                 fill="none"
-                className="absolute -bottom-2 left-0 h-3 w-full text-foreground"
+                className="absolute -bottom-1.5 left-0 h-3 w-full text-foreground"
                 preserveAspectRatio="none"
               >
                 <path
@@ -72,15 +71,13 @@ const HeroSection = () => {
                 />
               </svg>
             </span>
-            <br />
-            {lastName}
+            <span className="block">{lastName}</span>
           </h1>
 
           {/* Subtitle */}
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            {config.tagline}. Building scalable MERN &amp; Next.js applications,
-            real-time systems, and Generative AI workflows with LangChain,
-            LangGraph, and RAG.
+            I build scalable web applications and AI-powered products, combining
+            modern full-stack engineering with emerging AI technologies.
           </p>
 
           {/* Single-row Action Buttons */}

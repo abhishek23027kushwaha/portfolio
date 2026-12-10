@@ -58,9 +58,9 @@ const AboutSection = () => {
       id="about"
       className="relative z-10 mx-auto max-w-7xl px-4 py-24 md:px-8"
     >
-      <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-12 md:flex-row md:items-stretch md:justify-between">
         {/* Left Column: Eyebrow + Heading + Bio + Currently Building */}
-        <div className="flex w-full flex-col justify-between gap-8 md:w-[48%]">
+        <div className="flex w-full flex-col justify-between gap-7 md:w-[47%]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.26em] text-muted-foreground">
               // ABOUT_ME
@@ -77,7 +77,7 @@ const AboutSection = () => {
             </h2>
           </div>
 
-          <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
+          <div className="max-w-xl space-y-5 text-left text-[15px] leading-[1.75] text-muted-foreground">
             <p>
               I&apos;m an AI Engineer and Computer Science undergraduate at the
               Central University of Chhattisgarh, focused on building
@@ -115,12 +115,12 @@ const AboutSection = () => {
         </div>
 
         {/* Right Column: 2x2 Stat Cards + What I Do */}
-        <div className="flex w-full flex-col gap-8 md:w-[48%]">
+        <div className="flex w-full flex-col justify-between gap-7 md:w-[49%]">
           <div className="grid grid-cols-2 gap-4">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-foreground/30"
+                className="flex min-h-[124px] flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-foreground/30"
               >
                 <CountUpNumber target={stat.target} suffix={stat.suffix} />
                 <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">

@@ -234,8 +234,8 @@ const SkillsSection = () => {
         {WORKFLOW_STEPS.map((item) => (
           <div
             key={item.step}
-            style={{ flex: "1 1 0%" }}
-            className="flex items-center gap-4 rounded-xl border border-border bg-surface px-5 py-4"
+            style={{ flex: "1 1 0%", padding: "16px 20px", minHeight: "72px" }}
+            className="flex items-center gap-4 rounded-xl border border-border bg-surface"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
               {item.icon}
