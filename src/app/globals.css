@@ -105,7 +105,7 @@ body {
   h4,
   h5,
   h6 {
-    font-family: var(--font-sans), sans-serif;
+    font-family: var(--font-sans), "Inter", "Noto Sans", Arial, ui-sans-serif, system-ui, sans-serif;
   }
 }
 

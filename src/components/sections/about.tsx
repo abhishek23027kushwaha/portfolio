@@ -66,8 +66,13 @@ const AboutSection = () => {
               // ABOUT_ME
             </p>
             <h2
-              style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.6rem)", lineHeight: 1.04 }}
-              className="mt-4 font-sans font-extrabold tracking-tight text-foreground"
+              style={{
+                fontFamily:
+                  'var(--font-sans), "Inter", "Noto Sans", Arial, ui-sans-serif, system-ui, sans-serif',
+                fontSize: "clamp(2.4rem, 4.4vw, 3.6rem)",
+                lineHeight: 1.04,
+              }}
+              className="mt-4 font-extrabold tracking-tight text-foreground"
             >
               The Engineer
               <br />
