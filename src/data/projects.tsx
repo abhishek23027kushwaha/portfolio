@@ -196,6 +196,30 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <span className="text-xs font-bold">RTC</span>,
   },
+  nestjs: {
+    title: "NestJS",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Nest</span>,
+  },
+  langgraph: {
+    title: "LangGraph",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">LG</span>,
+  },
+  pgvector: {
+    title: "pgvector",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Vec</span>,
+  },
+  gemini: {
+    title: "Gemini API",
+    bg: "black",
+    fg: "white",
+    icon: <span className="text-xs font-bold">Gem</span>,
+  },
 };
 
 export type Project = {
@@ -272,6 +296,63 @@ const projects: Project[] = [
     },
   },
   {
+    id: "verirag",
+    category: "Agentic RAG · Multi-Tenant",
+    title: "VeriRAG – Multi-Tenant Agentic RAG Platform",
+    src: "/assets/projects-screenshots/verirag/workspace.jpg",
+    screenshots: ["workspace.jpg", "vector-search.jpg", "ingest.jpg"],
+    cardImages: [
+      `${BASE_PATH}/verirag/workspace.jpg`,
+      `${BASE_PATH}/verirag/vector-search.jpg`,
+      `${BASE_PATH}/verirag/ingest.jpg`,
+    ],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.next,
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.tailwind,
+      ],
+      backend: [
+        PROJECT_SKILLS.nestjs,
+        PROJECT_SKILLS.langgraph,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.pgvector,
+        PROJECT_SKILLS.gemini,
+      ],
+    },
+    live: "#",
+    github: "https://github.com/abhishek23027kushwaha?tab=repositories",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Multi-tenant agentic RAG pipeline with LangGraph, pgvector &amp; SSE streaming
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            VeriRAG is a multi-tenant agentic Retrieval-Augmented Generation
+            platform built with Next.js, NestJS, TypeScript, LangGraph,
+            PostgreSQL pgvector, and the Gemini API — delivering grounded,
+            context-aware AI responses over private PDF documents.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Key Highlights</TypographyH3>
+          <ul className="list-disc ml-6 font-mono space-y-2">
+            <li>Intelligent RAG pipeline with LangGraph for document retrieval, relevance evaluation, and context-aware AI responses.</li>
+            <li>Semantic PDF search using Gemini embeddings and PostgreSQL pgvector with HNSW indexing.</li>
+            <li>Secure multi-user document access with JWT authentication and real-time AI response streaming using SSE.</li>
+          </ul>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/verirag/workspace.jpg`,
+              `${BASE_PATH}/verirag/vector-search.jpg`,
+              `${BASE_PATH}/verirag/ingest.jpg`,
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
     id: "postorbit",
     category: "AI Social Growth",
     title: "PostOrbit",
@@ -335,61 +416,6 @@ const projects: Project[] = [
               `${BASE_PATH}/postorbit/metrics.png`,
               `${BASE_PATH}/postorbit/scratchpad.jpg`,
               `${BASE_PATH}/postorbit/channels.jpg`,
-            ]}
-          />
-        </div>
-      );
-    },
-  },
-  {
-    id: "grovli",
-    category: "Quick Commerce",
-    title: "Grovli – Quick Commerce Platform",
-    src: "/assets/projects-screenshots/gumbalup/landing.png",
-    screenshots: ["landing.png", "dashboard.png", "editor.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.redux,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.leaflet,
-      ],
-      backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.mongo,
-        PROJECT_SKILLS.sockerio,
-        PROJECT_SKILLS.razorpay,
-      ],
-    },
-    live: "#",
-    github: "https://github.com/abhishek23027kushwaha?tab=repositories",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Full-stack quick-commerce grocery delivery with RBAC &amp; live dispatch
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            Grovli is a quick-commerce grocery delivery application supporting
-            Customer, Admin/Store Manager, and Delivery Partner workflows with
-            real-time order dispatching, Leaflet delivery tracking, JWT
-            authentication, and Role-Based Access Control (RBAC).
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Key Highlights</TypographyH3>
-          <ul className="list-disc ml-6 font-mono space-y-2">
-            <li>Customer, Admin/Store Manager, and Delivery Partner dashboards.</li>
-            <li>Real-time order dispatching and live map tracking with Socket.io &amp; Leaflet.</li>
-            <li>Razorpay checkout, JWT authentication, and Role-Based Access Control (RBAC).</li>
-            <li>Redux Toolkit state management and Cloudinary media uploads.</li>
-          </ul>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/gumbalup/landing.png`,
-              `${BASE_PATH}/gumbalup/dashboard.png`,
-              `${BASE_PATH}/gumbalup/editor.png`,
             ]}
           />
         </div>
